@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="565" viewBox="0 0 1040 565" role="img" aria-labelledby="title desc"><title id="title">A complete count can hide an inconsistent snapshot</title><desc id="desc">Two pages advertise three distinct IDs but have different snapshot tokens. A count-only check accepts them. Snapshot Ledger rejects and retains the previous export.</desc><rect width="1040" height="565" rx="22" fill="#0b1828"/><g font-family="DejaVu Sans, sans-serif">
+<text x="36" y="48" font-size="15" fill="#7da4bb" font-weight="700">SNAPSHOT LEDGER  /  SYNTHETIC TRACE</text>
+<text x="36" y="91" font-size="32" fill="#f4f8fc" font-weight="700">Three IDs. Two generations. One false success.</text>
+<rect x="36" y="119" width="464" height="135" rx="15" fill="#13263a" stroke="#35b8bb" stroke-width="2"/>
+<text x="56" y="150" font-size="16" fill="#35b8bb" font-weight="700">PAGE 1</text>
+<text x="56" y="182" font-size="24" fill="#f4f8fc" font-weight="700">generation-A</text>
+<text x="56" y="222" font-size="19" fill="#dbe8f1" font-weight="400">IDs: “001”   ·   total = 3</text>
+<rect x="540" y="119" width="464" height="135" rx="15" fill="#13263a" stroke="#f0a260" stroke-width="2"/>
+<text x="560" y="150" font-size="16" fill="#f0a260" font-weight="700">PAGE 2</text>
+<text x="560" y="182" font-size="24" fill="#f4f8fc" font-weight="700">generation-B</text>
+<text x="560" y="222" font-size="19" fill="#dbe8f1" font-weight="400">IDs: “1”, “C”   ·   total = 3</text>
+<text x="36" y="289" font-size="21" fill="#dbe8f1" font-weight="700">Distinct opaque IDs:  3 / 3    ·    final cursor: null</text>
+<rect x="36" y="315" width="464" height="178" rx="15" fill="#30291e" stroke="#f0a260" stroke-width="2"/>
+<text x="56" y="351" font-size="16" fill="#f0a260" font-weight="700">COUNT ONLY</text>
+<text x="56" y="388" font-size="28" fill="#ffe4b8" font-weight="700">ACCEPT  (false success)</text>
+<text x="56" y="421" font-size="18" fill="#dbe8f1" font-weight="400">Ignores changing snapshot tokens.</text>
+<text x="56" y="454" font-size="18" fill="#dbe8f1" font-weight="400">Would replace the committed export.</text>
+<rect x="540" y="315" width="464" height="178" rx="15" fill="#123235" stroke="#35b8bb" stroke-width="2"/>
+<text x="560" y="351" font-size="16" fill="#63ded8" font-weight="700">SNAPSHOT LEDGER</text>
+<text x="560" y="388" font-size="25" fill="#e5fffc" font-weight="700">REJECTED  ·  mixed snapshot</text>
+<text x="560" y="421" font-size="18" fill="#dbe8f1" font-weight="400">Keeps last committed data:</text>
+<text x="560" y="454" font-size="18" fill="#98e8df" font-weight="700">previous-export  ·  v1</text>
+<text x="36" y="532" font-size="15" fill="#93acbc" font-weight="400">Source: python -B demo.py mixed --json  |  No real API data. Receipts verify rule retrieval only.</text>
+</g></svg>

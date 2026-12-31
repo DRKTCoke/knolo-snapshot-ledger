@@ -6,6 +6,11 @@ The package contains four original, redistributable knowledge notes for snapshot
 
 ## 10-second demo
 
+![Two pages pass count-only validation but contain different snapshot generations. Snapshot Ledger rejects the mixed trace and retains the prior export.](docs/mixed-generation.svg)
+
+The figure uses the actual synthetic `mixed` case and its policy output.
+The rule-lookup receipt and the input-audit decision certify different things.
+
 A simple count-and-deduplicate check can accept all four broken exports, even
 though all four return the advertised three distinct IDs. Snapshot Ledger
 holds the previous committed export instead. No npm install is needed for this
