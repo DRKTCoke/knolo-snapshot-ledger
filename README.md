@@ -4,6 +4,33 @@ A paginated API can return the expected number of rows while mixing two differen
 
 The package contains four original, redistributable knowledge notes for snapshot generation, opaque cursors, strict unique IDs and staged completion. The included Python reference policy validates the **explicit contract** used by the example: immutable snapshot token, fixed total count, unique opaque row IDs and a null terminal cursor. It does not claim that every API offers these semantics or that matching counts establish source truth. The last committed synthetic export is retained on all rejection or partial outcomes.
 
+## 10-second demo
+
+A simple count-and-deduplicate check can accept all four broken exports, even
+though all four return the advertised three distinct IDs. Snapshot Ledger
+holds the previous committed export instead. No npm install is needed for this
+synthetic demo (Python 3.10+ only):
+
+```sh
+python -B demo.py all
+python -B demo.py mixed --json
+```
+
+| Case | Unique IDs / total | Count-only baseline | Snapshot Ledger |
+| --- | --- | --- | --- |
+| Healthy | 3/3 | ACCEPT | COMPLETE |
+| Mixed generation | 3/3 | ACCEPT | REJECTED |
+| Conflicting duplicate | 3/3 | ACCEPT | REJECTED |
+| Cyclic continuation | 3/3 | ACCEPT | REJECTED |
+| Failed final page | 3/3 | ACCEPT | PARTIAL |
+| Empty terminal snapshot | 0/0 | ACCEPT | COMPLETE |
+
+The comparison runs the original Python policy against actual synthetic
+page traces rather than hard-coding the displayed decisions. In JSON mode
+the input trace, baseline outcome, audit reason and committed rows are visible.
+The deliberately incomplete baseline checks only last-write-wins distinct-ID
+count; it is not a claim about all real API clients.
+
 ## Run locally
 
 Python 3.10+, Node.js 20+ and npm are required. Install pinned dependencies once:
@@ -14,7 +41,7 @@ python -B -m unittest -v
 python -B replay.py --out verification-rebuilt
 ```
 
-The 15 test methods include 48 permutations/partition and empty-page variants, as well as mixed snapshots, repeated cursors, conflicting or repeated identifiers, partial failures, count mismatches and bounded page scans. The Python sequence model is not a live API client and doesn't write or alter a production export.
+The 18 test methods include the original 48 permutation/partition and empty-page variants, four concrete count-only false positives, valid and empty snapshots, and 4,800 bounded two-page traces checked against an independent closed-form acceptance oracle. The oracle checks both the acceptance decision and preservation of the previous committed export on every non-complete case. These are synthetic bounded tests, not production certification. The Python sequence model is not a live API client and doesn't write or alter a production export.
 
 The replay uses a fresh temporary home, copies the shareable skills-only image and policy, mounts it through the documented local stdio MCP server, searches each note, retrieves and checks the expected heading, exports redacted synthetic query receipts, and verifies and cites each using the official pinned CLI. It rejects a changed image. No model call, Hub login, private memory or transcripts are involved. Redaction omits caller information, not query text; all queries here are synthetic.
 
