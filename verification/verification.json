@@ -1,0 +1,103 @@
+{
+  "pack_sha256": "4c3981436299046cd284024c5e333e4336eeada22ddb4cab66fa915a862cb8e9",
+  "state_root": "sha256-7e8084ef12f0768c0e79d2b6b1fe8f8e2f64b4ee31f6a85901991494dd4874f3",
+  "checks": [
+    {
+      "note": "snapshot-fence",
+      "search": "snapshot fence mixed generation",
+      "verify": {
+        "ok": true,
+        "version": "knolo-receipt-bundle-v1",
+        "type": "openclaw-knolo-query-v1",
+        "receiptId": "qr_f7eebb9964e54c0182e7a501",
+        "byteSha256": "4c3981436299046cd284024c5e333e4336eeada22ddb4cab66fa915a862cb8e9",
+        "stateRoot": "sha256-7e8084ef12f0768c0e79d2b6b1fe8f8e2f64b4ee31f6a85901991494dd4874f3",
+        "principal": "box:reader",
+        "redactedCaller": true,
+        "integrity": "record-and-replay",
+        "decision": "allow"
+      },
+      "cite": {
+        "version": "knolo-verified-answer-v1",
+        "bundleSha256": "sha256-4fd8d69af51e0a06211a66d9219100ddb14aea6fcfe8b7dba476b6165ac2b96e",
+        "pack": {
+          "byteSha256": "4c3981436299046cd284024c5e333e4336eeada22ddb4cab66fa915a862cb8e9",
+          "stateRoot": "sha256-7e8084ef12f0768c0e79d2b6b1fe8f8e2f64b4ee31f6a85901991494dd4874f3"
+        }
+      }
+    },
+    {
+      "note": "cursor-cycle",
+      "search": "cursor cycle continuation opaque",
+      "verify": {
+        "ok": true,
+        "version": "knolo-receipt-bundle-v1",
+        "type": "openclaw-knolo-query-v1",
+        "receiptId": "qr_f18c5817678e4aadada0b026",
+        "byteSha256": "4c3981436299046cd284024c5e333e4336eeada22ddb4cab66fa915a862cb8e9",
+        "stateRoot": "sha256-7e8084ef12f0768c0e79d2b6b1fe8f8e2f64b4ee31f6a85901991494dd4874f3",
+        "principal": "box:reader",
+        "redactedCaller": true,
+        "integrity": "record-and-replay",
+        "decision": "allow"
+      },
+      "cite": {
+        "version": "knolo-verified-answer-v1",
+        "bundleSha256": "sha256-fc41a11252b02b51bd13188e7b573f81ce225b1869a32deb849d33757f96320e",
+        "pack": {
+          "byteSha256": "4c3981436299046cd284024c5e333e4336eeada22ddb4cab66fa915a862cb8e9",
+          "stateRoot": "sha256-7e8084ef12f0768c0e79d2b6b1fe8f8e2f64b4ee31f6a85901991494dd4874f3"
+        }
+      }
+    },
+    {
+      "note": "duplicate-conflict",
+      "search": "duplicate conflict opaque identifier",
+      "verify": {
+        "ok": true,
+        "version": "knolo-receipt-bundle-v1",
+        "type": "openclaw-knolo-query-v1",
+        "receiptId": "qr_556f90160f224fd5b9ea08b8",
+        "byteSha256": "4c3981436299046cd284024c5e333e4336eeada22ddb4cab66fa915a862cb8e9",
+        "stateRoot": "sha256-7e8084ef12f0768c0e79d2b6b1fe8f8e2f64b4ee31f6a85901991494dd4874f3",
+        "principal": "box:reader",
+        "redactedCaller": true,
+        "integrity": "record-and-replay",
+        "decision": "allow"
+      },
+      "cite": {
+        "version": "knolo-verified-answer-v1",
+        "bundleSha256": "sha256-3c94de3363fed5a76c67c40006ad0ee605ead2b71bf8e03ba9255733e76c4260",
+        "pack": {
+          "byteSha256": "4c3981436299046cd284024c5e333e4336eeada22ddb4cab66fa915a862cb8e9",
+          "stateRoot": "sha256-7e8084ef12f0768c0e79d2b6b1fe8f8e2f64b4ee31f6a85901991494dd4874f3"
+        }
+      }
+    },
+    {
+      "note": "partial-completion",
+      "search": "partial completion terminal timeout",
+      "verify": {
+        "ok": true,
+        "version": "knolo-receipt-bundle-v1",
+        "type": "openclaw-knolo-query-v1",
+        "receiptId": "qr_f3edd76759e64f8aab417a54",
+        "byteSha256": "4c3981436299046cd284024c5e333e4336eeada22ddb4cab66fa915a862cb8e9",
+        "stateRoot": "sha256-7e8084ef12f0768c0e79d2b6b1fe8f8e2f64b4ee31f6a85901991494dd4874f3",
+        "principal": "box:reader",
+        "redactedCaller": true,
+        "integrity": "record-and-replay",
+        "decision": "allow"
+      },
+      "cite": {
+        "version": "knolo-verified-answer-v1",
+        "bundleSha256": "sha256-fe45d61ea32402c5ea74491dd8e15a452c6dd8397d5c54d0dd095f9b15238047",
+        "pack": {
+          "byteSha256": "4c3981436299046cd284024c5e333e4336eeada22ddb4cab66fa915a862cb8e9",
+          "stateRoot": "sha256-7e8084ef12f0768c0e79d2b6b1fe8f8e2f64b4ee31f6a85901991494dd4874f3"
+        }
+      }
+    }
+  ],
+  "tamper_rejected": true
+}

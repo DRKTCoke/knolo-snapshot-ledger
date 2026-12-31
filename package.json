@@ -1,0 +1,20 @@
+{
+  "name": "knolo-pagination",
+  "version": "1.0.0",
+  "description": "Synthetic paginated snapshot audit with Knolo knowledge receipts",
+  "scripts": {
+    "test": "python -B -m unittest -v",
+    "replay": "python -B replay.py --out verification-rebuilt"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "Apache-2.0",
+  "type": "commonjs",
+  "dependencies": {
+    "@knolo/box": "0.1.4",
+    "@knolo/cli": "6.2.14",
+    "@knolo/core": "6.2.8",
+    "@knolo/mcp": "0.2.7"
+  },
+  "private": true
+}
