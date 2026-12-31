@@ -1,0 +1,38 @@
+{
+  "previous": [
+    {
+      "id": "previous-export",
+      "version": 1
+    }
+  ],
+  "pages": [
+    {
+      "requested": null,
+      "next": "p2",
+      "snapshot": "generation-A",
+      "total": 3,
+      "rows": [
+        {
+          "id": "001",
+          "version": 3
+        }
+      ]
+    },
+    {
+      "requested": "p2",
+      "next": null,
+      "snapshot": "generation-B",
+      "total": 3,
+      "rows": [
+        {
+          "id": "1",
+          "version": 3
+        },
+        {
+          "id": "C",
+          "version": 1
+        }
+      ]
+    }
+  ]
+}

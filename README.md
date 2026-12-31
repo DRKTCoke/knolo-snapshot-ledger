@@ -31,6 +31,38 @@ the input trace, baseline outcome, audit reason and committed rows are visible.
 The deliberately incomplete baseline checks only last-write-wins distinct-ID
 count; it is not a claim about all real API clients.
 
+## Use the checker from an agent or CI
+
+For an API that actually provides the documented immutable snapshot token,
+a fixed count, opaque continuation cursors, and unique IDs, export the
+observed page trace into the small JSON contract illustrated in
+[`examples/healthy.json`](examples/healthy.json). This is an adapter format,
+not a promise that arbitrary APIs support snapshot consistency. The top-level
+fields are `previous` (array of old rows) and `pages` (ordered responses).
+Each page has `requested`, `next`, `snapshot`, `total`, and `rows`;
+a null page means a missing/failed response. Rows have a nonempty string
+`id` and a non-negative integer `version`. A null cursor is the start or
+terminal cursor, as appropriate.
+
+```sh
+python -B check_trace.py examples/healthy.json
+python -B check_trace.py examples/mixed.json
+```
+
+The CLI prints JSON, never overwrites input, never makes network calls and
+never publishes a result. The caller must only replace its own committed
+export on exit **0** (`complete`); exit **2** means hold existing data
+(`partial` or `rejected`), and exit **3** means invalid input (no replacement
+data emitted). The input is bounded to 4 MiB; strict JSON schema validation
+refuses unknown/duplicate fields and malformed data. By default the audit
+examines at most 100 pages, configurable with `--max-pages`.
+
+The output names a relevant knowledge note and its stored example receipt.
+The **example receipt attests a synthetic retrieval from the pinned image**,
+not the newly loaded trace. For a fresh retrieval, use the official local
+MCP workflow in the next section. Never present a reference receipt as
+proof of an arbitrary input or an upstream API's data completeness.
+
 ## Run locally
 
 Python 3.10+, Node.js 20+ and npm are required. Install pinned dependencies once:
@@ -41,7 +73,7 @@ python -B -m unittest -v
 python -B replay.py --out verification-rebuilt
 ```
 
-The 18 test methods include the original 48 permutation/partition and empty-page variants, four concrete count-only false positives, valid and empty snapshots, and 4,800 bounded two-page traces checked against an independent closed-form acceptance oracle. The oracle checks both the acceptance decision and preservation of the previous committed export on every non-complete case. These are synthetic bounded tests, not production certification. The Python sequence model is not a live API client and doesn't write or alter a production export.
+The 20 test methods include the original 48 permutation/partition and empty-page variants, four concrete count-only false positives, valid and empty snapshots, and 4,800 bounded two-page traces checked against an independent closed-form acceptance oracle. The oracle checks both the acceptance decision and preservation of the previous committed export on every non-complete case. The new CLI tests execute the actual command on all six cases, malformed JSON/schema inputs and input/page limits, and check that files remain untouched. These are synthetic bounded tests, not production certification. The Python sequence model is not a live API client and doesn't write or alter a production export.
 
 The replay uses a fresh temporary home, copies the shareable skills-only image and policy, mounts it through the documented local stdio MCP server, searches each note, retrieves and checks the expected heading, exports redacted synthetic query receipts, and verifies and cites each using the official pinned CLI. It rejects a changed image. No model call, Hub login, private memory or transcripts are involved. Redaction omits caller information, not query text; all queries here are synthetic.
 
