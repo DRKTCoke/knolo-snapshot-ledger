@@ -54,13 +54,25 @@ python -B check_trace.py examples/healthy.json
 python -B check_trace.py examples/mixed.json
 ```
 
-The CLI prints JSON, never overwrites input, never makes network calls and
-never publishes a result. The caller must only replace its own committed
-export on exit **0** (`complete`); exit **2** means hold existing data
-(`partial` or `rejected`), and exit **3** means invalid input (no replacement
-data emitted). The input is bounded to 4 MiB; strict JSON schema validation
-refuses unknown/duplicate fields and malformed data. By default the audit
-examines at most 100 pages, configurable with `--max-pages`.
+For a trace audit, the CLI prints a JSON verdict. It never overwrites input,
+makes network calls, or publishes a result. Stage the full business payload
+separately while constructing its matching ID/version trace. Publish that
+staged payload atomically only after **both** exit **0** and a valid JSON
+verdict with `"status": "complete"` from the same trace. The `committed`
+array is only an ID/version projection, not a replacement for your full
+business payload. On any other result, including missing or malformed
+verdicts, retain the last good payload.
+
+| Command result | Caller action |
+| --- | --- |
+| Exit 0 and valid `complete` verdict | Publish matching staged payload |
+| Exit 2 with `partial` or `rejected` | Retain last good payload |
+| Exit 3, invalid input | Retain last good payload |
+| Help (exit 0), bad CLI arguments (exit 2), or no valid verdict | Retain last good payload |
+
+The trace input is bounded to 4 MiB; strict JSON schema validation refuses
+unknown/duplicate fields and malformed data. By default the audit examines
+at most 100 pages, configurable with `--max-pages`.
 
 The output names a relevant knowledge note and its stored example receipt.
 The **example receipt attests a synthetic retrieval from the pinned image**,
